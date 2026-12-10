@@ -1,6 +1,7 @@
+
 class Categoria:
     def __init__(self, nome, descricao):
-        self._nome = nome
+        self.nome = nome
         self._descricao = descricao
 
     @property
@@ -9,6 +10,9 @@ class Categoria:
 
     @nome.setter
     def nome(self, novo_nome):
+        if not novo_nome.strip():
+            raise ValueError("O nome da categoria não pode ficar vazio.")
+
         self._nome = novo_nome
 
     @property
@@ -21,3 +25,5 @@ class Categoria:
 
     def __str__(self):
         return self._nome
+
+
