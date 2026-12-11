@@ -2,6 +2,8 @@
 
 Amanda Barros, Enzo Gomes e Vinícius Almeida
 
+[Relatório em PDF](Relatorio-Controle-Financeiro.pdf) · [Versão editável em Word](Relatorio-Controle-Financeiro.docx)
+
 ## Descrição
 
 Desenvolvemos uma aplicação em Python para registrar entradas e saídas de dinheiro e acompanhar o saldo pessoal. Na segunda etapa, acrescentamos uma interface gráfica em Tkinter, ampliamos as consultas financeiras e implementamos a gravação dos dados em arquivos CSV. Ao reabrir o programa, o usuário encontra as categorias e os lançamentos que cadastrou.

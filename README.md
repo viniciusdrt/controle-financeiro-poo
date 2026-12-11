@@ -27,7 +27,11 @@ A versão em terminal também está disponível com `python src/main.py`. As dua
 
 [PDF para leitura](docs/Relatorio-Controle-Financeiro.pdf) · [Word editável](docs/Relatorio-Controle-Financeiro.docx) · [Texto no GitHub](docs/relatorio.md)
 
-## Diagrama de classes da segunda etapa
+## Diagrama de classes do controle financeiro
+
+![Diagrama UML das classes financeiras](docs/uml.png)
+
+### Relações com a interface e a persistência
 
 ```mermaid
 classDiagram
@@ -99,4 +103,4 @@ classDiagram
     Persistencia ..> Categoria
 ```
 
-A pasta `src/` contém o código em Python. A pasta `docs/` reúne o relatório e [o diagrama da primeira etapa](docs/uml.png). Os dados locais ficam em `dados/categorias.csv` e `dados/transacoes.csv`.
+A pasta `src/` contém o código em Python. A pasta `docs/` reúne o relatório e [o diagrama de classes](docs/uml.png). Os dados locais ficam em `dados/categorias.csv` e `dados/transacoes.csv`.
