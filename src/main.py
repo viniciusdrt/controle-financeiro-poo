@@ -69,7 +69,7 @@ def listar_transacoes(controle):
 
 def main():
     controle = ControleFinanceiro()
-    categorias = []
+    categorias = controle.categorias
 
     while True:
         exibir_menu()
@@ -96,7 +96,7 @@ def main():
                 controle.adicionarTransacao(receita)
                 print("Receita cadastrada com sucesso!")
 
-            except ValueError as erro:
+            except (ValueError, OSError) as erro:
                 print(f"Erro: {erro}")
 
         elif opcao == "2":
@@ -119,7 +119,7 @@ def main():
                 controle.adicionarTransacao(despesa)
                 print("Despesa cadastrada com sucesso!")
 
-            except ValueError as erro:
+            except (ValueError, OSError) as erro:
                 print(f"Erro: {erro}")
 
         elif opcao == "3":
@@ -135,10 +135,10 @@ def main():
 
             try:
                 categoria = Categoria(nome, descricao)
-                categorias.append(categoria)
+                controle.adicionarCategoria(categoria)
                 print("Categoria cadastrada com sucesso!")
 
-            except (ValueError, AttributeError) as erro:
+            except (ValueError, AttributeError, OSError) as erro:
                 print(f"Erro: {erro}")
 
         elif opcao == "6":
@@ -177,6 +177,9 @@ def main():
 
             except ValueError:
                 print("Digite um número válido!")
+
+            except OSError as erro:
+                print(f"Erro ao salvar os dados: {erro}")
 
         elif opcao == "10":
             categoria = selecionar_categoria(categorias)
