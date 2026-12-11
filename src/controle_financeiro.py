@@ -1,21 +1,45 @@
 
 from receita import Receita
 from despesa import Despesa
+from persistencia import Persistencia
 
 
 class ControleFinanceiro:
     def __init__(self):
-        self._transacoes = []
+        self._persistencia = Persistencia()
+        self._categorias = self._persistencia.carregarCategorias()
+        self._transacoes = self._persistencia.carregarTransacoes(
+            self._categorias
+        )
+
+    @property
+    def categorias(self):
+        return self._categorias
 
     @property
     def transacoes(self):
         return self._transacoes
 
+    def adicionarCategoria(self, categoria):
+        self._persistencia.salvarCategorias(
+            self._categorias + [categoria]
+        )
+        self._categorias.append(categoria)
+
     def adicionarTransacao(self, transacao):
+        self._persistencia.salvarTransacoes(
+            self._transacoes + [transacao], self._categorias
+        )
         self._transacoes.append(transacao)
 
     def removerTransacao(self, transacao):
         if transacao in self._transacoes:
+            novas_transacoes = self._transacoes.copy()
+            novas_transacoes.remove(transacao)
+
+            self._persistencia.salvarTransacoes(
+                novas_transacoes, self._categorias
+            )
             self._transacoes.remove(transacao)
             return True
 
