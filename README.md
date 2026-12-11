@@ -1,56 +1,86 @@
 # Sistema de Controle Financeiro Pessoal
 
-Projeto desenvolvido para a disciplina de Programação Orientada a Objetos.
+Projeto de Programação Orientada a Objetos de Amanda Barros, Enzo Gomes e Vinícius Almeida. A aplicação registra receitas e despesas e recupera o histórico em arquivos CSV.
 
-O sistema tem como objetivo realizar o controle básico de finanças pessoais, permitindo o registro de receitas e despesas, organização por categorias e consulta da situação financeira.
+## Como executar
 
-## Integrantes
+Use o Python 3 com suporte a Tkinter. Na pasta do projeto, execute:
 
-- Vinícius Almeida
-- Enzo Gomes
-- Amanda Barros
+```sh
+python src/interface.py
+```
 
-## Funcionalidades previstas
+A versão em terminal também está disponível com `python src/main.py`. As duas versões compartilham os mesmos arquivos em `dados/`. Use uma interface por vez.
 
-- Cadastro de receitas
-- Cadastro de despesas
-- Organização das transações por categoria
-- Listagem das transações
-- Cálculo do total de receitas
-- Cálculo do total de despesas
-- Cálculo do saldo
-- Verificação da situação financeira
+## Como usar
 
-## Conceitos de POO utilizados
+1. Informe o nome de uma categoria e clique em **Adicionar categoria**.
+2. Escolha **Receita** ou **Despesa**, preencha descrição e valor, selecione a categoria e clique em **Registrar**.
+3. Consulte os totais, o saldo, a média e a maior despesa no topo da janela. O filtro por categoria se aplica à tabela do histórico.
+4. Para excluir um lançamento, selecione a linha e clique em **Remover selecionado**. A aplicação salva cada alteração e recupera os registros na próxima execução.
 
-- Classes e objetos
-- Abstração
-- Encapsulamento
-- Herança
-- Polimorfismo
-- Classes abstratas
-- Relacionamento entre classes
+## Relatório
 
-## Tecnologias
+[PDF para leitura](docs/Relatorio-Controle-Financeiro.pdf) · [Word editável](docs/Relatorio-Controle-Financeiro.docx) · [Texto no GitHub](docs/relatorio.md)
 
-- Python
-- Git
-- GitHub
-- Visual Studio Code
+## Diagrama de classes da segunda etapa
 
-## Estrutura do projeto
+```mermaid
+classDiagram
+    class Transacao {
+        <<abstract>>
+        descricao
+        valor
+        data
+        categoria
+        calcularImpacto()*
+    }
+    class Receita {
+        calcularImpacto()
+    }
+    class Despesa {
+        calcularImpacto()
+    }
+    class Categoria {
+        nome
+        descricao
+    }
+    class ControleFinanceiro {
+        adicionarCategoria()
+        adicionarTransacao()
+        removerTransacao()
+        listarTransacoes()
+        filtrarPorCategoria()
+        calcularSaldo()
+        calcularTotalReceitas()
+        calcularTotalDespesas()
+        calcularMediaDespesas()
+        obterMaiorDespesa()
+        verificarSituacao()
+    }
+    class Persistencia {
+        carregarCategorias()
+        salvarCategorias()
+        carregarTransacoes()
+        salvarTransacoes()
+    }
+    class InterfaceFinanceira {
+        registrar()
+        adicionar_categoria()
+        listar()
+        atualizar()
+        remover()
+    }
+    Transacao <|-- Receita
+    Transacao <|-- Despesa
+    Transacao "*" --> "1" Categoria
+    ControleFinanceiro o-- "*" Transacao
+    ControleFinanceiro o-- "*" Categoria
+    ControleFinanceiro *-- Persistencia
+    InterfaceFinanceira --> ControleFinanceiro
+    Persistencia ..> Receita
+    Persistencia ..> Despesa
+    Persistencia ..> Categoria
+```
 
-```text
-controle-financeiro-poo/
-├── docs/
-│   ├── diagrama-classes.png
-│   └── relatorio.md
-├── src/
-│   ├── categoria.py
-│   ├── controle_financeiro.py
-│   ├── despesa.py
-│   ├── main.py
-│   ├── receita.py
-│   └── transacao.py
-├── .gitignore
-└── README.md
+A pasta `src/` contém o código em Python. A pasta `docs/` reúne o relatório e [o diagrama da primeira etapa](docs/uml.png). Os dados locais ficam em `dados/categorias.csv` e `dados/transacoes.csv`.
