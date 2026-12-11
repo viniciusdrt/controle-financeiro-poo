@@ -20,7 +20,7 @@ Saber quanto sobrou no fim do mês é apenas uma parte do controle financeiro. S
 
 ## Interface gráfica e persistência de dados
 
-Na janela principal, o usuário escolhe o tipo de transação, preenche os campos e aciona o botão de cadastro. A tabela e o resumo refletem a alteração. A janela usa as operações de ControleFinanceiro, que também atendem ao menu da versão em terminal.
+A tela principal destaca saldo, receitas e despesas e reúne o histórico. O botão Novo lançamento abre o formulário de receita ou despesa. Ao salvar, o formulário fecha e o histórico e o saldo são atualizados. O botão Categorias abre a terceira tela, onde é possível consultar a descrição de cada categoria e cadastrar outra.
 
 A classe Persistencia grava as categorias em dados/categorias.csv e as movimentações em dados/transacoes.csv. Ao iniciar, o sistema lê primeiro as categorias e depois reconstrói cada receita ou despesa com a categoria correspondente. A remoção de uma transação também atualiza o arquivo.
 
@@ -38,11 +38,11 @@ A classe Persistencia grava as categorias em dados/categorias.csv e as movimenta
 
 O projeto usa Python 3, Git para controle de versão e GitHub para compartilhar código e documentação. O Visual Studio Code é o editor indicado pelo grupo.
 
-A interface usa tkinter para a janela, tkinter.ttk para os componentes e tkinter.messagebox para avisos e confirmações. Os módulos csv e pathlib cuidam dos arquivos, datetime representa as datas e abc define a classe abstrata e seu método obrigatório. Todos fazem parte da biblioteca padrão do Python.
+A interface usa tkinter e tkinter.messagebox. Tk cria a janela principal e Toplevel abre os dois formulários. Frame organiza os campos, Listbox apresenta as categorias e Canvas permite rolar o histórico. Os módulos csv e pathlib cuidam dos arquivos, datetime representa as datas e abc define a classe abstrata e seu método obrigatório. Todos fazem parte da biblioteca padrão do Python.
 
 ## Distribuição das tarefas
 
-**Vinícius Almeida.** Implementou as classes Receita e Despesa, organizou o repositório e desenvolveu a interface Tkinter, integrando os formulários, a tabela e o resumo às operações existentes.
+**Vinícius Almeida.** Implementou as classes Receita e Despesa, organizou o repositório e desenvolveu a interface Tkinter, integrando as três telas às operações de cadastro, consulta e gravação.
 
 **Amanda Barros.** Trabalhou na classe Categoria e no menu da primeira etapa. Na segunda etapa, implementou a persistência em CSV e integrou a gravação e a recuperação dos dados ao controle financeiro.
 
@@ -53,3 +53,13 @@ A interface usa tkinter para a janela, tkinter.ttk para os componentes e tkinter
 O código-fonte está na pasta src e a documentação está na pasta docs. Para abrir a interface gráfica, execute python src/interface.py na raiz do projeto.
 
 [github.com/viniciusdrt/controle-financeiro-poo](https://github.com/viniciusdrt/controle-financeiro-poo)
+
+## Telas da aplicação
+
+As capturas mostram o programa em execução com dados fictícios. No exemplo, o histórico reúne seis lançamentos e o saldo é de R$ 1.263,20.
+
+![Resumo e histórico](telas/resumo.png)
+
+![Figura 2. Cadastro de lançamento](telas/novo-lancamento.png)
+
+![Figura 3. Consulta e cadastro de categorias](telas/categorias.png)

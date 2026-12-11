@@ -14,10 +14,14 @@ A versão em terminal também está disponível com `python src/main.py`. As dua
 
 ## Como usar
 
-1. Informe o nome de uma categoria e clique em **Adicionar categoria**.
-2. Escolha **Receita** ou **Despesa**, preencha descrição e valor, selecione a categoria e clique em **Registrar**.
-3. Consulte os totais, o saldo, a média e a maior despesa no topo da janela. O filtro por categoria se aplica à tabela do histórico.
-4. Para excluir um lançamento, selecione a linha e clique em **Remover selecionado**. A aplicação salva cada alteração e recupera os registros na próxima execução.
+1. Abra **Categorias** para consultar as categorias e cadastrar uma nova com nome e descrição.
+2. Na tela principal, clique em **+ Novo lançamento**. Escolha **Receita** ou **Despesa**, preencha os campos e clique em **Salvar lançamento**. O formulário fecha e o saldo e o histórico são atualizados.
+3. Use o filtro para consultar uma categoria. Os cartões de saldo, receitas e despesas mostram os totais de todo o histórico.
+4. Para excluir um lançamento, selecione a linha, clique em **Remover selecionado** e confirme. O programa grava as alterações em CSV e recupera os dados na próxima execução.
+
+![Tela principal com dados de exemplo](docs/telas/resumo.png)
+
+[Ver a tela Novo lançamento](docs/telas/novo-lancamento.png) · [Ver a tela Categorias](docs/telas/categorias.png)
 
 ## Relatório
 
@@ -65,8 +69,8 @@ classDiagram
         salvarTransacoes()
     }
     class InterfaceFinanceira {
-        registrar()
-        adicionar_categoria()
+        novo_lancamento()
+        abrir_categorias()
         listar()
         atualizar()
         remover()
@@ -78,6 +82,18 @@ classDiagram
     ControleFinanceiro o-- "*" Categoria
     ControleFinanceiro *-- Persistencia
     InterfaceFinanceira --> ControleFinanceiro
+    Dialogo <|-- JanelaLancamento
+    Dialogo <|-- JanelaCategorias
+    Toplevel <|-- Dialogo
+    InterfaceFinanceira ..> JanelaLancamento : abre
+    InterfaceFinanceira ..> JanelaCategorias : abre
+    class JanelaLancamento {
+        salvar()
+    }
+    class JanelaCategorias {
+        mostrar_descricao()
+        adicionar()
+    }
     Persistencia ..> Receita
     Persistencia ..> Despesa
     Persistencia ..> Categoria
